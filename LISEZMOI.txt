@@ -1,0 +1,20 @@
+Data Foot - données physiques du PSG (Enzo Grandjean)
+
+python/  : collecte et traitement des données (Python, pandas)
+  serveur.py          lance le site en local (python3 serveur.py --maj pour mettre à jour les données)
+  export_site.py      prépare les fichiers JSON lus par le site
+  outils_rapport.py   calculs : valeurs estimées, habitudes, note de fraîcheur, suspensions, Laboratoire
+  outils_sofascore.py collecte Sofascore (matchs, stats physiques, compositions)
+  outils_transfermarkt.py  historique des blessures
+  outils_psg.py       communiqués médicaux du PSG
+  visuels.py          anciens visuels PNG (matplotlib)
+  preparer_publication.py  version à publier en ligne
+
+site/    : le site (HTML, CSS, JavaScript sans framework, graphiques SVG faits main)
+  index.html, style.css, app.js (navigation, export des visuels PNG)
+  joueur.js, match.js, periode.js, treve.js, labo.js : une rubrique par fichier
+  lib/html-to-image.js : seule bibliothèque externe (export des visuels)
+
+Les données (CSV, JSON), photos et logos ne sont pas inclus.
+
+Version du 11 décembre 2026.

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Foot · PSG</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="fond" aria-hidden="true"><span class="halo h1"></span><span class="halo h2"></span><span class="halo h3"></span></div>
+
+<header class="nav verre">
+  <a class="marque" href="#accueil" data-lien="accueil">
+    <img class="marque-logo" id="logo-psg" alt="">
+    <span><b>DATA FOOT</b><small>Paris Saint-Germain · données physiques</small></span>
+  </a>
+  <div class="nav-droite">
+    <div class="menu" id="menu">
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-panneau">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Menu
+      </button>
+      <nav class="menu-panneau verre" id="menu-panneau" aria-label="Rubriques">
+        <a class="entree" href="#accueil" data-lien="accueil" style="--c:#e8ecf4">
+          <span class="pastille">⌂</span><span class="txt"><b>Accueil</b><small>Le résumé de la saison</small></span><span class="fleche">›</span></a>
+        <a class="entree" href="#match" data-lien="match" style="--c:#3b82f6">
+          <span class="pastille">◉</span><span class="txt"><b>Match</b><small>Le bilan physique d'un match</small></span><span class="fleche">›</span></a>
+        <a class="entree" href="#periode" data-lien="periode" style="--c:#14b8a6">
+          <span class="pastille">∿</span><span class="txt"><b>Période</b><small>Évolutions sur plusieurs matchs</small></span><span class="fleche">›</span></a>
+        <a class="entree" href="#treve" data-lien="treve" style="--c:#f59e0b">
+          <span class="pastille">✈</span><span class="txt"><b>Trêve internationale</b><small>Qui a joué en sélection</small></span><span class="fleche">›</span></a>
+        <div class="entree groupe" style="--c:#a78bfa" tabindex="0">
+          <span class="pastille">●</span><span class="txt"><b>Joueur</b><small>Tout sur un joueur</small></span>
+          <span class="fleche">›</span>
+          <span class="sous"><span>
+            <a href="#joueur-fiche" data-lien="joueur-fiche">Fiche</a>
+            <a href="#joueur-comparatif" data-lien="joueur-comparatif">Comparatif</a>
+          </span></span>
+        </div>
+        <a class="entree labo" href="#labo" data-lien="labo" style="--c:#da291c">
+          <span class="pastille">⚗</span><span class="txt"><b>Laboratoire</b><small>Préparer le prochain match</small></span><span class="fleche">›</span></a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="pages">
+  <!-- ACCUEIL -->
+  <section class="page" id="page-accueil" data-page="accueil">
+    <div class="hero apparait">
+      <p class="surtitre">Saison <span data-v="saison">—</span> · mise à jour <span data-v="maj">—</span></p>
+      <h1 class="titre">Le PSG, match après match</h1>
+      <p class="chapeau"><b class="compte" data-v="bilan.matchs">0</b> matchs officiels · <b class="compte" data-v="bilan.km_total">0</b> km parcourus · <b class="compte" data-v="bilan.sprints_total">0</b> sprints</p>
+    </div>
+
+    <div class="duo">
+      <article class="carte verre cliquable apparait" id="carte-dernier" data-lien="match" tabindex="0">
+        <p class="etiquette">Dernier match</p>
+        <div class="tableau-score">
+          <span class="equipe"><img data-img="eq1" alt=""><span data-v="eq1nom"></span></span>
+          <span class="score"><b data-v="s1">–</b><i>–</i><b data-v="s2">–</b></span>
+          <span class="equipe"><img data-img="eq2" alt=""><span data-v="eq2nom"></span></span>
+        </div>
+        <p class="meta" data-v="dernier.meta"></p>
+        <div class="puces">
+          <div class="puce"><small>Distance équipe</small><b><span class="compte" data-v="dernier.stats.km" data-dec="1">0</span> km</b></div>
+          <div class="puce"><small>Course &gt; 20 km/h</small><b><span class="compte" data-v="dernier.stats.hi_pct" data-dec="1">0</span> %</b></div>
+          <div class="puce"><small>Sprints</small><b class="compte" data-v="dernier.stats.sprints">0</b></div>
+        </div>
+        <p class="sous-titre">Ceux qui ont le plus couru</p>
+        <ol class="podium" id="podium"></ol>
+        <p class="lien-suite">Voir le bilan du match <span>›</span></p>
+      </article>
+
+      <article class="carte verre cliquable apparait" id="carte-prochain" data-lien="labo" tabindex="0">
+        <p class="etiquette rouge">Prochain match</p>
+        <div class="prochain-tete">
+          <img data-img="prochain" alt="">
+          <div><h2 data-v="prochain.titre">—</h2><p class="meta" data-v="prochain.meta"></p></div>
+          <div class="decompte"><b id="decompte-j">—</b><small id="decompte-h"></small></div>
+        </div>
+        <p class="sous-titre">Indisponibles <span class="nb" data-v="prochain.nb_indispo"></span></p>
+        <div class="indispos" id="indispos"></div>
+        <p class="sous-titre">Fraîcheur du groupe</p>
+        <div class="jauge" id="jauge"></div>
+        <div class="legende-jauge" id="legende-jauge"></div>
+        <div class="a-surveiller" id="a-surveiller"></div>
+        <button class="bouton-rouge" data-lien="labo">Ouvrir le Laboratoire <span>›</span></button>
+      </article>
+    </div>
+
+    <div class="tuiles">
+      <div class="tuile verre apparait"><small>Bilan</small><b class="vnd"><span class="v compte" data-v="bilan.V">0</span><span class="n compte" data-v="bilan.N">0</span><span class="d compte" data-v="bilan.D">0</span></b><em>victoires · nuls · défaites</em></div>
+      <div class="tuile verre apparait"><small>Distance par match</small><b><span class="compte" data-v="bilan.km_match" data-dec="1">0</span> km</b><em>toute l'équipe</em></div>
+      <div class="tuile verre apparait"><small>Course &gt; 20 km/h</small><b><span class="compte" data-v="bilan.hi_pct" data-dec="1">0</span> %</b><em>de la distance totale</em></div>
+      <div class="tuile verre apparait"><small>Sprints par match</small><b class="compte" data-v="bilan.sprints_match">0</b><em>toute l'équipe</em></div>
+    </div>
+
+    <section class="bloc verre apparait">
+      <div class="bloc-tete"><div><h2>Distance de l'équipe, match par match</h2>
+        <p>Survole un point pour le détail.</p></div><div class="legende-graphe" id="legende-graphe"></div></div>
+      <div class="graphe" id="graphe"></div>
+    </section>
+
+    <section class="bloc verre apparait">
+      <div class="bloc-tete"><div><h2>Les plus utilisés de la saison</h2><p>Minutes jouées en matchs officiels avec le PSG.</p></div></div>
+      <div class="effectif" id="effectif"></div>
+    </section>
+    <p class="pied">Données : Sofascore (physique), psg.fr (communiqués médicaux), Transfermarkt (historique des blessures). Site personnel d'analyse, non affilié au Paris Saint-Germain.</p>
+  </section>
+
+  <!-- JOUEUR -->
+  <section class="page" data-page="joueur" id="page-joueur">
+    <div class="hero compact"><p class="surtitre">Joueur</p>
+      <div class="segment grand" id="joueur-onglets"><button data-p="fiche">Fiche</button><button data-p="comparatif">Comparatif</button></div>
+    </div>
+    <div id="joueur-contenu"></div>
+  </section>
+
+  <!-- MATCH -->
+  <section class="page" data-page="match" id="page-match">
+    <div class="hero compact"><p class="surtitre">Match</p><div class="legende-cats" id="legende-cats"></div></div>
+    <div class="bandeau-cadre"><button class="fl g" aria-label="Match précédent">‹</button>
+      <div class="bandeau" id="bandeau"></div><button class="fl d" aria-label="Match suivant">›</button></div>
+    <div id="match-contenu"></div>
+    <p class="pied">Données : Sofascore. La course &gt; 20 km/h regroupe la course rapide et le sprint.</p>
+  </section>
+
+  <!-- PÉRIODE -->
+  <section class="page" data-page="periode" id="page-periode">
+    <div class="hero compact"><p class="surtitre">Période</p><p class="p-resume" id="p-resume"></p></div>
+    <div class="filtres-p"><div class="raccourcis" id="p-raccourcis"></div><div class="comps" id="p-comps"></div></div>
+    <div class="bandeau-cadre"><div class="bandeau" id="p-bandeau"></div></div>
+    <p class="aide-bandeau">Ou clique un premier match puis un dernier pour choisir ta propre période.</p>
+    <div id="periode-contenu">
+      <div class="tuiles" id="p-tuiles"></div>
+      <section class="bloc verre">
+        <div class="bloc-tete"><div><h2 id="p-courbe-titre">Évolution</h2><p>Survole pour le détail, clique pour agrandir. Ajoute jusqu'à 4 joueurs pour comparer leurs courbes.</p></div>
+          <div class="segment" id="p-met"></div></div>
+        <div class="p-puces" id="p-puces"></div>
+        <div class="legende-courbe" id="p-legende"></div>
+        <div class="p-courbe" id="p-courbe"></div>
+      </section>
+      <section class="bloc verre">
+        <div class="bloc-tete"><div><h2>Charge des joueurs</h2><p>Cumul sur la période, matchs en sélection compris. Le temps de jeu ne compte que les matchs du PSG.</p></div>
+          <div class="segment" id="p-charge"></div></div>
+        <div class="barres-j" id="p-barres"></div>
+        <div id="p-non"></div>
+      </section>
+    </div>
+    <p class="pied">Données : Sofascore. La course &gt; 20 km/h regroupe la course rapide et le sprint.</p>
+  </section>
+
+  <!-- TRÊVE INTERNATIONALE -->
+  <section class="page" data-page="treve" id="page-treve">
+    <div class="hero compact"><p class="surtitre">Trêve internationale</p><div class="segment" id="tv-choix"></div></div>
+    <div id="treve-contenu"></div>
+    <p class="pied">Données : Sofascore (matchs et calendriers des sélections), psg.fr et Transfermarkt (blessures, pour la note de fraîcheur).</p>
+  </section>
+
+  <!-- LABORATOIRE -->
+  <section class="page" data-page="labo" id="page-labo">
+    <div class="hero compact"><p class="surtitre">Laboratoire</p></div>
+    <div id="labo-contenu"></div>
+    <p class="pied">Données : Sofascore (matchs), psg.fr et Transfermarkt (blessures). La composition est gardée dans ce navigateur.</p>
+  </section>
+
+  <!-- PAGES À VENIR -->
+  <section class="page" data-page="autre" id="page-autre">
+    <div class="hero"><p class="surtitre">Bientôt</p><h1 class="titre" id="autre-titre">Rubrique</h1>
+      <p class="chapeau">Cette rubrique arrive dans les prochaines étapes de la refonte.</p>
+      <button class="bouton-rouge" data-lien="accueil" style="margin-top:20px">‹ Retour à l'accueil</button></div>
+  </section>
+</main>
+
+<div class="bulle verre" id="bulle" role="tooltip"></div>
+<script src="joueur.js"></script>
+<script src="match.js"></script>
+<script src="periode.js"></script>
+<script src="treve.js"></script>
+<script src="labo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
